@@ -11,7 +11,6 @@ const show = (id, text) => {
 };
 const on = (id, handler) => $(id).addEventListener("click", handler);
 
-// ===== Module 1: Variables and scope =====
 on("scopeBtn", () => {
   var item = "Masala Dosa";      // function scope
   let price = 30;
@@ -227,3 +226,104 @@ window.addEventListener("scroll", () => {
   $("topBtn").classList.toggle("hidden", window.scrollY < 300);
 });
 on("topBtn", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// ===== Library 1: Typewriter.js =====
+if (window.Typewriter) {
+  $("typew").textContent = "";
+  new Typewriter($("typew"), { loop: true, delay: 70, deleteSpeed: 35, cursor: "|" })
+    .typeString("Hungry between classes?").pauseFor(1500).deleteAll()
+    .typeString("Order your favourite food!").pauseFor(1500).deleteAll()
+    .typeString("Fresh food, happy campus!").pauseFor(1500).deleteAll()
+    .start();
+}
+
+// ===== Library 2: Particles.js =====
+if (window.particlesJS) {
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 60 },
+      color: { value: "#ffc52e" },
+      opacity: { value: 0.6 },
+      size: { value: 3, random: true },
+      line_linked: { color: "#ffffff", opacity: 0.25, distance: 140 },
+      move: { speed: 2 }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "grab" },
+        onclick: { enable: true, mode: "push" }
+      },
+      modes: { grab: { distance: 160 }, push: { particles_nb: 4 } }
+    },
+    retina_detect: true
+  });
+}
+
+// ===== Library 3: Vanilla Tilt.js =====
+if (window.VanillaTilt) {
+  VanillaTilt.init(document.querySelectorAll(".card"), {
+    max: 12, speed: 400, scale: 1.04, glare: true, "max-glare": 0.3
+  });
+}
+
+// ===== Library 4: Anime.js =====
+if (window.anime) {
+  // hero entrance
+  anime({ targets: ".hero .tag, .hero .lead, .hero .cta", translateY: [30, 0],
+          opacity: [0, 1], delay: anime.stagger(200), easing: "easeOutQuad" });
+
+  // food cards appear when the menu scrolls into view
+  anime.set(".card", { opacity: 0 });
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    anime({ targets: ".card", opacity: [0, 1], translateY: [40, 0],
+            delay: anime.stagger(90), easing: "easeOutQuad" });
+    observer.disconnect();
+  });
+  observer.observe(document.querySelector(".cards"));
+
+  // cart bounces when an item is added
+  $("cart").addEventListener("itemAdded", () => {
+    anime({ targets: ".cart-link, .final", scale: [1, 1.15, 1],
+            duration: 450, easing: "easeInOutQuad" });
+  });
+}
+
+// ===== Library 5: AOS (animate on scroll) =====
+if (window.AOS) {
+  ["variables", "functions", "events", "triggers", "popups"].forEach((id) =>
+    $(id).setAttribute("data-aos", "fade-up"));
+  AOS.init({ duration: 700, once: true });
+}
+
+// ===== Library 6: Splitting.js (letter animation) =====
+if (window.Splitting) {
+  Splitting({ target: "main section h2", by: "chars" });
+}
+
+// ===== Library 7: CountUp.js (animated counters) =====
+let ordersPlaced = 0;
+function countTo(id, value) {
+  if (window.countUp) new countUp.CountUp(id, value, { duration: 2 }).start();
+  else $(id).textContent = value;
+}
+const prices = [...document.querySelectorAll(".card")].map((c) => Number(c.dataset.price));
+countTo("statItems", prices.length);
+countTo("statPrice", Math.min(...prices));
+document.addEventListener("orderPlaced", (e) => {
+  if (e.detail.status === "Success") countTo("statOrders", ++ordersPlaced);
+});
+
+// ===== Library 8: GSAP =====
+if (window.gsap) {
+  gsap.from("header .logo, header nav a", { y: -30, opacity: 0, stagger: 0.08, duration: 0.5 });
+  $("cart").addEventListener("itemAdded", () => {
+    gsap.fromTo("#placeOrderBtn", { scale: 0.9 },
+      { scale: 1, duration: 0.8, ease: "elastic.out(1, 0.4)", clearProps: "transform" });
+  });
+}
+
+// ===== Library 9: Hover.css (hover effects) =====
+document.querySelectorAll("nav a").forEach((a) => a.classList.add("hvr-underline-from-center"));
+document.querySelectorAll(".actions button, .cta").forEach((b) => b.classList.add("hvr-grow"));

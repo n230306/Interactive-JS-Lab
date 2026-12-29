@@ -321,3 +321,94 @@ footer {
     scroll-padding-top: 0;
   }
 }
+
+/* ===== Library effects and new look ===== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  color: #fff;
+  background: linear-gradient(135deg, #0b2b1d, var(--green), #1d6b47);
+}
+
+#particles-js {
+  position: absolute;
+  inset: 0;
+}
+
+.hero > :not(#particles-js) {
+  position: relative;
+  pointer-events: none;
+}
+
+.hero .cta {
+  pointer-events: auto;
+}
+
+.hero h1 {
+  max-width: none;
+  min-height: 2.4em;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  color: var(--yellow);
+}
+
+.tag {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.card {
+  transform-style: preserve-3d;
+  box-shadow: 0 6px 18px rgba(18, 69, 47, .1);
+}
+
+.card h3,
+.card .add-btn {
+  transform: translateZ(25px);
+}
+
+.cart-link {
+  display: inline-block;
+}
+
+/* ===== Stats, letter animation and hover colors ===== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.stats p {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 2.2rem;
+  color: var(--red);
+}
+
+.aos-animate h2 .char,
+#menu h2 .char {
+  display: inline-block;
+  animation: rise .5s both;
+  animation-delay: calc(var(--char-index) * 40ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.hvr-underline-from-center::before {
+  background: var(--yellow);
+}

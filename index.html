@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Foody | Campus Canteen</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hover.css@2.3.2/css/hover-min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css">
   <link rel="stylesheet" href="style.css">
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/typewriter-effect@2.21.0/dist/core.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -17,10 +29,18 @@
 
   <main>
   <section id="home" class="hero">
-    <h1>Hungry between classes?</h1>
-    <p>Order from the campus canteen, check your bill and pick up your food hot.</p>
+    <div id="particles-js" aria-hidden="true"></div>
+    <p class="tag">Welcome to RGUKT Canteen</p>
+    <h1 id="typew">Hungry between classes?</h1>
+    <p class="lead">Order from the campus canteen, check your bill and pick up your food hot.</p>
     <a class="cta" href="#menu">See the menu</a>
   </section>
+
+  <div class="stats">
+    <p><strong id="statItems">0</strong> Food items</p>
+    <p><strong id="statPrice">0</strong> Starting price (₹)</p>
+    <p><strong id="statOrders">0</strong> Orders placed</p>
+  </div>
 
   <section id="variables">
     <h2>Variables and scope</h2>
